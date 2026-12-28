@@ -1,0 +1,12 @@
+name: order_state_migration
+description: Flutter state-management refactor migration exercise (seed 19969).
+publish_to: none
+version: 1.0.0
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  uses-material-design: true
