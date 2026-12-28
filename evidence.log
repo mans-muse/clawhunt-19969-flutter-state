@@ -1,0 +1,59 @@
+Dart SDK: Dart SDK version: 3.14.5 (stable) (Tue Dec 22 00:00:35 2026 -0800) on "linux_x64"
+== dart analyze (solution core+tool) ==
+Analyzing core, tool...
+No issues found!
+analyze exit=0
+== verifier solution ==
+PASS initial: 150 orders, page 1/13, 12 visible
+PASS pagination: 13 pages disjoint, union is all 150 ids
+PASS filter paid: every visible order is paid, count matches total
+PASS filter change resets page to 1
+PASS page clamps to last page
+PASS page clamps to first page
+PASS next on last page stays
+PASS prev on first page stays
+PASS favorites consistent across pages
+PASS unfavorite removes only that id
+PASS favorite of unknown id ignored
+PASS unknown filter: empty state, page 1, no crash
+PASS export writes cache v2
+PASS v2 round-trip restores filter/page/favorites
+PASS v1 cache migrates (filter/page/favs deduped)
+PASS after v1 import, export is v2
+PASS cache corrupt json: defaults, no crash
+PASS cache unknown version: defaults, no crash
+PASS cache wrong types: defaults, no crash
+PASS cache not an object: defaults, no crash
+PASS import sanitises favorites and clamps page
+PASS golden operation sequence deterministic
+PASS 200 ops < 2s
+
+23/23 passed
+verifier solution exit=0
+== verifier workspace (defect repro) ==
+PASS initial: 150 orders, page 1/13, 12 visible
+PASS pagination: 13 pages disjoint, union is all 150 ids
+PASS filter paid: every visible order is paid, count matches total
+FAIL filter change resets page to 1
+FAIL page clamps to last page
+PASS page clamps to first page
+FAIL next on last page stays
+PASS prev on first page stays
+FAIL favorites consistent across pages
+FAIL unfavorite removes only that id
+FAIL favorite of unknown id ignored
+PASS unknown filter: empty state, page 1, no crash
+FAIL export writes cache v2
+PASS v2 round-trip restores filter/page/favorites
+PASS v1 cache migrates (filter/page/favs deduped)
+FAIL after v1 import, export is v2
+FAIL cache corrupt json: defaults, no crash
+FAIL cache unknown version: defaults, no crash
+FAIL cache wrong types: defaults, no crash
+FAIL cache not an object: defaults, no crash
+FAIL import sanitises favorites and clamps page
+PASS golden operation sequence deterministic
+PASS 200 ops < 2s
+
+10/23 passed; FAILED ['filter change resets page to 1', 'page clamps to last page', 'next on last page stays', 'favorites consistent across pages', 'unfavorite removes only that id', 'favorite of unknown id ignored', 'export writes cache v2', 'after v1 import, export is v2', 'cache corrupt json: defaults, no crash', 'cache unknown version: defaults, no crash', 'cache wrong types: defaults, no crash', 'cache not an object: defaults, no crash', 'import sanitises favorites and clamps page']
+verifier workspace exit=1
