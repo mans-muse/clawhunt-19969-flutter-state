@@ -1,0 +1,6 @@
+date: 2026-12-28 (Asia/Shanghai)
+flutter: 3.50.4 stable, Dart 3.14.4
+command: flutter build web --release --no-web-resources-cdn
+result: Built build/web
+serve: local static server, Chromium headless screenshot 1280x900 + 375x812
+screenshots: ui-desktop.png, ui-mobile.png (real rendered UI, verified visually)
